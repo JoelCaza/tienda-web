@@ -1,0 +1,15 @@
+<section class="auth">
+  <h1>Iniciar sesión</h1>
+
+  <form (ngSubmit)="ingresar()">
+    <input name="email" type="email" placeholder="Correo" [(ngModel)]="email" />
+    <input name="password" type="password" placeholder="Clave" [(ngModel)]="password" />
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <button type="submit">Ingresar</button>
+    
+  </form>
+</section>

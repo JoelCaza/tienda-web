@@ -41,4 +41,12 @@
       </a>
     </div>
   </div>
+  @if (auth.token()) {
+  <span class="saludo" style="margin-right: 10px; color: red;">Hola, {{ auth.nombre() }}</span>
+  <button type="button" class="btn-salir" (click)="salir()">Salir</button>
+} @else {
+  <a routerLink="/login" routerLinkActive="active" class="nav-link">
+    <span>Ingresar</span>
+  </a>
+}
 </header>
