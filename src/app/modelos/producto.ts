@@ -4,6 +4,15 @@ export interface Producto {
     stock: number;
     descripcion: string;
     precio: number;
-    imagen: string;
     categoria: string;
+}
+
+
+export interface ProductoApi {
+    id: number;
+    nombre: string;
+    precio: string;        // PostgreSQL manda NUMERIC como texto: "19.99"
+    stock: number;
+    categoria_id: number;
+    categoria: string;     // viene del JOIN con categorias
 }
