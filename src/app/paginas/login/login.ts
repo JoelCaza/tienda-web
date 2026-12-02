@@ -3,9 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Auth } from '../../servicios/auth';
-import { RouterLink } from '@angular/router';
 @Component({
-  imports: [FormsModule,RouterLink],
+  imports: [FormsModule],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

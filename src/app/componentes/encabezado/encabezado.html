@@ -19,11 +19,8 @@
          class="nav-link">
         <span>Catálogo</span>
       </a>
-      <a routerLink="/pagos" 
-         routerLinkActive="active"
-         class="nav-link">
-        <span>Pagos</span>
-      </a>
+      
+      
     </nav>
 
     <!-- Carrito (derecha) -->
@@ -42,6 +39,16 @@
     </div>
   </div>
   @if (auth.token()) {
+    <a routerLink="/pagos" 
+         routerLinkActive="active"
+         class="nav-link">
+        <span>Pagos</span>
+      </a>
+  <a routerLink="/micuenta" 
+         routerLinkActive="active"
+         class="nav-link">
+        <span>Mi Cuenta</span>
+      </a>
   <span class="saludo" style="margin-right: 10px; color: red;">Hola, {{ auth.nombre() }}</span>
   <button type="button" class="btn-salir" (click)="salir()">Salir</button>
 } @else {

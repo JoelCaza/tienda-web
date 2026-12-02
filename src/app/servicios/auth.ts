@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { APP_URL } from '../config';
-import { RespuestaLogin } from '../modelos/auth';
+import { Perfil, RespuestaLogin } from '../modelos/auth';
 
 @Injectable({ providedIn: 'root' })
 export class Auth {
@@ -27,5 +27,9 @@ export class Auth {
     localStorage.removeItem('nombre');
     this.token.set(null);
     this.nombre.set(null);
+  }
+
+  perfil(){
+    return this.http.get<Perfil>(`${APP_URL}/auth/perfil`);
   }
 }

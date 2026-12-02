@@ -3,3 +3,10 @@ export interface RespuestaLogin {
   token: string;
   cliente: { id: number; nombre: string; rol: string };
 }
+
+export interface Perfil{
+  id: number;
+  nombre: string;
+  correo: string;
+  rol: string;
+}
