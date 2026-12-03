@@ -31,4 +31,7 @@ export class Login {
       },
     });
   }
+  ocultarNavbar() {
+    return false;
+  }
 }

@@ -19,7 +19,35 @@
          class="nav-link">
         <span>Catálogo</span>
       </a>
-      
+      <a routerLink="/micuenta" 
+         routerLinkActive="active"
+         class="nav-link">
+        <span>Mi Cuenta</span>
+      </a>
+      @if (auth.token() && auth.esAdmin()) {
+    <a routerLink="/pagos" 
+         routerLinkActive="active"
+         class="nav-link">
+        <span>Pagos</span>
+      </a>
+  <a routerLink="/adminproductos" 
+         routerLinkActive="active"
+         class="nav-link">
+        <span>Admin Productos</span>
+      </a>
+
+  <span class="saludo" style="margin-right: 10px; color: beige;">Hola, {{ auth.nombre() }} </span>
+  <span class="saludo" style="margin-right: 10px; color: beige;">Rol: {{ auth.rol() }} </span>
+  <button type="button" class="btn-salir" (click)="salir()">Salir</button>
+} @else if (auth.token()) {
+  <span class="saludo" style="margin-right: 10px; color: beige;">Hola, {{ auth.nombre() }} </span>
+  <span class="saludo" style="margin-right: 10px; color: beige;">Rol: {{ auth.rol() }} </span>
+  <button type="button" class="btn-salir" (click)="salir()">Salir</button>
+} @else {
+  <a routerLink="/login" routerLinkActive="active" class="nav-link">
+    <span>Ingresar</span>
+  </a>
+}
       
     </nav>
 
@@ -38,22 +66,5 @@
       </a>
     </div>
   </div>
-  @if (auth.token()) {
-    <a routerLink="/pagos" 
-         routerLinkActive="active"
-         class="nav-link">
-        <span>Pagos</span>
-      </a>
-  <a routerLink="/micuenta" 
-         routerLinkActive="active"
-         class="nav-link">
-        <span>Mi Cuenta</span>
-      </a>
-  <span class="saludo" style="margin-right: 10px; color: red;">Hola, {{ auth.nombre() }}</span>
-  <button type="button" class="btn-salir" (click)="salir()">Salir</button>
-} @else {
-  <a routerLink="/login" routerLinkActive="active" class="nav-link">
-    <span>Ingresar</span>
-  </a>
-}
+  
 </header>

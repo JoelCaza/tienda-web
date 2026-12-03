@@ -2,8 +2,8 @@
   <h1>Iniciar sesión</h1>
 
   <form (ngSubmit)="ingresar()">
-    <input name="email" type="email" placeholder="Correo" [(ngModel)]="email" />
-    <input name="password" type="password" placeholder="Clave" [(ngModel)]="password" />
+    <input name="email" type="email" placeholder="example@example.com" [(ngModel)]="email" />
+    <input name="password" type="password" placeholder="••••••••" [(ngModel)]="password" />
 
     @if (error()) {
       <p class="error">{{ error() }}</p>

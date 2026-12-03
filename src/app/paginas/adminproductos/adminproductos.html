@@ -1,0 +1,33 @@
+<section class="pagina admin">
+  <h1>Panel de administración</h1>
+
+  <form #f="ngForm" (ngSubmit)="guardar(f)" class="form-admin">
+    <label>Nombre
+      <input name="nombre" [(ngModel)]="nombre" required minlength="3" />
+    </label>
+    <label>Precio (USD)
+      <input name="precio" type="number" [(ngModel)]="precio"
+              min="0.01" step="0.01" />
+    </label>
+    <label>Stock
+      <input name="stock" type="number" [(ngModel)]="stock" required min="0" />
+    </label>
+    <label>Categoría
+      <select name="categoria" [(ngModel)]="categoriaId" required>
+        <option [ngValue]="null" disabled>Elige una categoría</option>
+        @for (c of categorias(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nombre }}</option>
+        }
+      </select>
+    </label>
+
+    @if (exito()) { <p class="ok">{{ exito() }}</p> }
+    @if (error()) { <p class="error">{{ error() }}</p> }
+
+    <button type="submit" [disabled]="f.invalid || guardando()">
+      {{ guardando() ? 'Guardando...' : 'Crear producto' }}
+    </button>
+  </form>
+
+  <!-- debajo: tabla con @for (p of tienda.productos(); track p.id) -->
+</section>

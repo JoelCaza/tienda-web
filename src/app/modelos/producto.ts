@@ -16,3 +16,15 @@ export interface ProductoApi {
     categoria_id: number;
     categoria: string;     // viene del JOIN con categorias
 }
+
+export interface Categoria {
+    id: number;
+    nombre: string;
+}
+
+export interface ProductoNuevo{
+    nombre: string;
+    stock:number;
+    precio:number;
+    categoria_id:number;
+}
