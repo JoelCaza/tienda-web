@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { Encabezado  } from './componentes/encabezado/encabezado';
 @Component({
   imports: [RouterOutlet, Encabezado ],
@@ -9,4 +10,16 @@ import { Encabezado  } from './componentes/encabezado/encabezado';
 })
 export class App {
   protected readonly title = signal('tienda-web');
+
+  protected readonly mostrarEncabezado = signal(true);
+
+  constructor(router: Router) {
+    const actualizarEncabezado = (url: string) =>
+      this.mostrarEncabezado.set(!url.startsWith('/login'));
+
+    actualizarEncabezado(router.url);
+    router.events.pipe(filter(evento => evento instanceof NavigationEnd)).subscribe(evento => {
+      actualizarEncabezado(evento.urlAfterRedirects);
+    });
+  }
 }

@@ -17,7 +17,7 @@ export const routes: Routes = [
   { path: 'carrito', component: Carrito, title: 'Carrito · Mi tienda' },
   // ocultar encabezado y pie de página en la página de login  {path: 'login', component:Login, title: 'Login · Mi tienda'},
   { path: 'login', component: Login, title: 'Login · Mi tienda', data: { encabezado: false, piePagina: false } },
-  {path: 'micuenta',component:MiCuenta, title: 'Mi cuenta · Mi tienda',canActivate: [authGuard]},
+  {path: 'micuenta',component:MiCuenta, title: 'Mi cuenta · Mi tienda'},
   {path: 'pagos',component:Pagos, title: 'Pagos · Mi tienda',canActivate: [authGuard]},
   {path: 'adminproductos',component:AdminProductos, title: 'Administrar productos · Mi tienda',canActivate: [authGuard]},
   { path: '**', component: NoEncontrado, title: 'No encontrado' },

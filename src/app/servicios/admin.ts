@@ -17,4 +17,11 @@ export class Admin {
   crearProducto(datos: ProductoNuevo) {
     return this.http.post<ProductoApi>(`${APP_URL}/productos`, datos);
   }
+  actualizarProducto(id: number, datos: ProductoNuevo) {
+    return this.http.put<ProductoApi>(`${APP_URL}/productos/${id}`, datos);
+  }
+  desactivarProducto(id: number) {
+    return this.http.delete(`${APP_URL}/productos/${id}`);
+  }
+
 }
